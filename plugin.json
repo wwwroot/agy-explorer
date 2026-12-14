@@ -1,0 +1,15 @@
+{
+  "name": "agy-explorer",
+  "displayName": "Explorer",
+  "version": "1.0.0",
+  "description": "Workspace file explorer, search, Git panel, task runner, and dev tools sidecar for Google Antigravity.",
+  "logo": "assets/logo.svg",
+  "author": {
+    "name": "agy-explorer"
+  },
+  "suggestedPrompts": [
+    "Open the Workspace Explorer panel",
+    "Search for TypeScript files in the workspace",
+    "Review modified git files in the Explorer"
+  ]
+}

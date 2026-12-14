@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="title">
+  <title id="title">agy-explorer</title>
+  <defs>
+    <linearGradient id="pf-back" x1="24" y1="36" x2="210" y2="180" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="pf-front" x1="32" y1="84" x2="232" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="55%" stop-color="#2563EB"/>
+      <stop offset="100%" stop-color="#4F46E5"/>
+    </linearGradient>
+    <linearGradient id="pf-tab" x1="64" y1="126" x2="148" y2="164" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE047"/>
+      <stop offset="100%" stop-color="#F97316"/>
+    </linearGradient>
+  </defs>
+  <path d="M28 66C28 50.536 40.536 38 56 38H102C110.2 38 117.9 41.6 123.1 47.9L137 64.5H204C219.464 64.5 232 77.036 232 92.5V188C232 203.464 219.464 216 204 216H56C40.536 216 28 203.464 28 188V66Z" fill="url(#pf-back)"/>
+  <path d="M24 106C24 91.64 35.64 80 50 80H210C224.36 80 236 91.64 236 106L228 192C226.7 205.8 215.1 216 201.2 216H54.8C40.9 216 29.3 205.8 28 192L24 106Z" fill="url(#pf-front)"/>
+  <path d="M24 106C24 91.64 35.64 80 50 80H210C224.36 80 236 91.64 236 106V114H24V106Z" fill="#FFFFFF" fill-opacity="0.18"/>
+  <rect x="64" y="132" width="76" height="18" rx="9" fill="url(#pf-tab)"/>
+  <rect x="64" y="164" width="124" height="16" rx="8" fill="#FFFFFF" fill-opacity="0.9"/>
+</svg>

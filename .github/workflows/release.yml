@@ -1,0 +1,64 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run build
+
+      - name: Package release zip
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          STAGE="release-stage/agy-explorer"
+          mkdir -p "$STAGE"
+          cp -r plugin.json assets skills sidecars README.md LICENSE CHANGELOG.md "$STAGE/"
+          (cd release-stage && zip -r "../agy-explorer-${TAG_NAME}.zip" agy-explorer)
+
+      - name: Extract release notes from CHANGELOG.md
+        id: notes
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          VERSION="${TAG_NAME#v}" node --input-type=module -e '
+            import fs from "node:fs";
+            const version = process.env.VERSION || "";
+            const changelog = fs.readFileSync("CHANGELOG.md", "utf-8");
+            const escaped = version.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            const headerRe = new RegExp(`^##\\s+\\[?${escaped}\\]?(?:\\s|$).*$`, "m");
+            const m = headerRe.exec(changelog);
+            let body = `Release ${process.env.TAG_NAME}`;
+            if (m) {
+              const after = changelog.slice(m.index + m[0].length);
+              const nextHeading = after.search(/\r?\n##\s+/);
+              const section = (nextHeading === -1 ? after : after.slice(0, nextHeading)).trim();
+              if (section) body = section;
+            }
+            fs.writeFileSync("release-notes.md", body + "\n", "utf-8");
+          '
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: agy-explorer ${{ github.ref_name }}
+          body_path: release-notes.md
+          files: agy-explorer-${{ github.ref_name }}.zip
+          generate_release_notes: false

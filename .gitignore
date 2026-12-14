@@ -1,0 +1,5 @@
+node_modules/
+sidecars/explorer/dist/
+*.log
+.DS_Store
+Thumbs.db
